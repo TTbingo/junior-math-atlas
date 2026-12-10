@@ -1,2 +1,5 @@
 *.html -text
 .nojekyll -text
+
+# 展示页单文件：保持原始字节
+showcase/** -text
