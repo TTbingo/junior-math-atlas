@@ -85,6 +85,8 @@ showcase/              项目展示页（对外门面）
 
 **关键约束**：`src/data/*.json` 必须以原始 JSON 文本保存，不可反序列化后重新 `json.dumps`——原始数据含 `<\/span>` 等非标准转义，重新序列化会改变字节。`.gitattributes` 已锁定 `src/**` 与 HTML 为 LF，保证构建逐字节可复现。
 
+公式在数据中已预渲染成 `<span class="math-inline">` 等 HTML，页面不加载 KaTeX；正文**不得残留 LaTeX 反斜杠**（如 `\%`、`\ `，会原样显示成「25\%」「(x,\ y)」）。`python build.py --check` 已加入硬拦截。
+
 ## 内容规范（旧体系追溯）
 
 以下内容规范属于旧多页面体系，保留供追溯；新体系改 `src/data/points.json` 时保持字段结构与文案口径不变即可：
