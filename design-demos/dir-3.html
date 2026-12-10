@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>初中数学知识图谱</title>
+<style>
+:root{--ink:#1A1D23;--muted:#767E8C;--bg:#FFFFFF;--hair:#E8EAEE;--blue:#2C5FE0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:22px 40px;background:rgba(255,255,255,.9);backdrop-filter:blur(8px)}
+header .name{font-size:14px;font-weight:650;letter-spacing:.02em}
+header a{font-size:13px;color:var(--muted);margin-left:26px;text-decoration:none}
+header a:hover{color:var(--blue)}
+section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:120px 24px 80px;border-bottom:1px solid var(--hair);text-align:center}
+.line{width:1px;height:64px;background:var(--hair);margin:0 auto 40px}
+.h-word{font-size:clamp(40px,7vw,88px);font-weight:300;letter-spacing:-.04em;line-height:1.15;margin:0}
+.h-word em{font-style:normal;color:var(--blue)}
+.sub{font-size:15px;color:var(--muted);margin-top:26px;letter-spacing:.04em}
+.caption{font-size:12px;color:var(--muted);margin-top:44px;letter-spacing:.08em}
+.facts{display:flex;gap:80px;margin-top:56px;flex-wrap:wrap;justify-content:center}
+.fact b{display:block;font-size:56px;font-weight:300;letter-spacing:-.03em}
+.fact span{font-size:13px;color:var(--muted)}
+.plate{width:min(100%,1000px);margin:52px auto 0;border:1px solid var(--hair);border-radius:4px;overflow:hidden;box-shadow:0 20px 60px rgba(20,30,60,.07)}
+.plate img{display:block;width:100%}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:80px;max-width:900px;margin-top:56px;text-align:left}
+.duo h3{font-size:15px;font-weight:650;margin:0 0 10px}
+.duo p{font-size:14px;color:var(--muted);margin:0}
+.small{font-size:13px;color:var(--muted);max-width:520px;margin:28px auto 0}
+.links{margin-top:44px;display:flex;gap:28px;justify-content:center;flex-wrap:wrap}
+.links a{font-size:14px;color:var(--blue);text-decoration:none;border-bottom:1px solid var(--blue);padding-bottom:3px}
+.foot{padding:48px 24px;text-align:center;font-size:12px;color:var(--muted);letter-spacing:.05em}
+@media(max-width:700px){
+ header{padding:18px 20px}
+ header a{display:none}
+ section{padding:100px 20px 64px}
+ .facts{gap:36px}
+ .fact b{font-size:44px}
+ .duo{grid-template-columns:1fr;gap:32px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="name">初中数学知识图谱</div>
+  <div><a href="#map">图谱</a><a href="#depth">正文</a><a href="#lab">实验</a><a href="#get">获取</a></div>
+</header>
+
+<section id="map">
+  <div class="line"></div>
+  <h1 class="h-word">知识不是<br><em>一条线</em>。</h1>
+  <p class="sub">是一张有来路、有去处的图。</p>
+  <div class="plate"><img src="assets/spa-home.png" alt="知识图谱应用界面：三领域节点按册次铺开"></div>
+  <div class="caption">初中数学知识图谱 · 真实界面</div>
+</section>
+
+<section id="depth">
+  <h2 class="h-word">83 <em>篇</em></h2>
+  <p class="sub">从有理数到锐角三角函数，逐篇对应课本</p>
+  <div class="facts">
+    <div class="fact"><b>83</b><span>知识正文</span></div>
+    <div class="fact"><b>87</b><span>原图</span></div>
+    <div class="fact"><b>18</b><span>互动实验</span></div>
+  </div>
+  <p class="small">每一篇都写清结论为什么成立、对应课本哪一节、遇到题按什么顺序想。不是摘要，是全文。</p>
+</section>
+
+<section id="lab">
+  <h2 class="h-word">拖动，<em>看见</em>。</h2>
+  <p class="sub">18 套互动实验台，参数一变，结论即时呈现</p>
+  <div class="duo">
+    <div><h3>数与代数</h3><p>数轴、不等式、一次函数、分式方程、幂运算、二次函数、判别式、反比例函数、代数面积。</p></div>
+    <div><h3>图形与几何</h3><p>平行线、勾股、相似、圆周角、图形变换、中点与四边形、几何最值、锐角三角函数。</p></div>
+  </div>
+  <div class="duo" style="margin-top:40px">
+    <div><h3>统计与概率</h3><p>统计量与分布、数据调查与图表、事件与频率。</p></div>
+    <div><h3>贯穿全站</h3><p>先修链高亮、学期泳道、按册反查、学习进度可导出导入。</p></div>
+  </div>
+</section>
+
+<section id="get">
+  <h2 class="h-word">带走<em>全部</em>。</h2>
+  <p class="sub">纯静态、零依赖；断网双击也能打开</p>
+  <div class="links">
+    <a href="https://ttbingo.github.io/junior-math-atlas/">在线使用</a>
+    <a href="https://github.com/TTbingo/junior-math-atlas">GitHub</a>
+  </div>
+</section>
+
+<div class="foot">人教版 2024 · 七上—九下 · 83 篇 / 87 图 / 18 教具</div>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>初中数学知识图谱 · 项目展示</title>
+<style>
+:root{
+  --ink:#1B2233; --ink2:#4A5568; --paper:#FFFFFF; --bg:#F4F6FA;
+  --m1:#2563EB; --m1s:#E8F0FF; --m2:#059669; --m2s:#E3F7EF; --m3:#7C3AED; --m3s:#F0E8FF;
+  --line:#E2E8F0;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+a{color:inherit;text-decoration:none}
+header.top{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1120px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
+.mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--m1),var(--m3));color:#fff;display:grid;place-items:center;font-size:15px}
+.top nav{margin-left:auto;display:flex;gap:22px;font-size:14px;font-weight:600;color:var(--ink2)}
+.top nav a:hover{color:var(--m1)}
+.gh{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:700;background:#fff}
+.gh:hover{border-color:var(--m1);color:var(--m1)}
+.hero{padding:64px 0 40px}
+.hero .tag{display:inline-block;background:var(--m1s);color:var(--m1);font-size:13px;font-weight:800;padding:5px 12px;border-radius:999px;margin-bottom:18px}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.2;margin:0 0 16px;letter-spacing:-.02em}
+.hero p{font-size:19px;color:var(--ink2);max-width:720px;margin:0 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;font-size:15px}
+.btn.primary{background:var(--m1);color:#fff}
+.btn.primary:hover{background:#1D4ED8}
+.btn.ghost{background:#fff;border:1px solid var(--line)}
+.shot{margin:34px 0 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 12px 40px rgba(27,34,51,.08)}
+.shot img{display:block;width:100%;height:auto}
+.shot .cap{padding:10px 16px;font-size:13px;color:var(--ink2);border-top:1px solid var(--line);background:#FBFCFE}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:44px 0 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;position:relative;overflow:hidden}
+.stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.stat b{font-size:40px;line-height:1;display:block;color:var(--c)}
+.stat span{font-size:14px;color:var(--ink2);display:block;margin-top:8px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:30px;margin:0 0 8px;letter-spacing:-.01em}
+.lead{color:var(--ink2);margin:0 0 28px;max-width:760px}
+.dom{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.dcard{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.dcard .hd{padding:18px 20px;background:var(--s);border-bottom:1px solid var(--line)}
+.dcard .hd b{font-size:19px;color:var(--c)}
+.dcard .hd em{font-style:normal;float:right;font-size:13px;font-weight:700;color:var(--c)}
+.dcard ul{list-style:none;margin:0;padding:14px 20px 20px}
+.dcard li{padding:8px 0;font-size:14px;border-bottom:1px dashed var(--line)}
+.dcard li:last-child{border:0}
+.labs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}
+.lab{background:#fff;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:12px 14px;font-size:14px;font-weight:600}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
+.feature{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.feature h3{margin:0 0 6px;font-size:17px}
+.feature p{margin:0;color:var(--ink2);font-size:14px}
+.get{background:#111827;color:#fff;border-radius:20px;padding:44px;margin:56px 0}
+.get h2{color:#fff}
+.get code{background:rgba(255,255,255,.12);padding:10px 14px;border-radius:8px;display:block;margin:8px 0;font-size:14px;overflow-x:auto}
+footer{padding:28px 0 48px;color:var(--ink2);font-size:13px;text-align:center}
+@media(max-width:760px){
+ .top nav{display:none}
+ .stats,.dom,.labs,.features{grid-template-columns:1fr}
+ .hero{padding:40px 0 28px}
+ h1{font-size:34px}
+ .get{padding:28px 20px;border-radius:16px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="brand"><span class="mark">初</span>初中数学知识图谱</div>
+  <nav><a href="#atlas">图谱</a><a href="#content">内容</a><a href="#labs">教具</a><a href="#get">获取</a></nav>
+  <a class="gh" href="https://github.com/TTbingo/junior-math-atlas">GitHub ↗</a>
+</div></header>
+
+<div class="wrap">
+  <div class="hero">
+    <span class="tag">人教版 2024 · 七上～九下 · 全量成稿</span>
+    <h1>不是题库，<br>是知识之间的路。</h1>
+    <p>83 篇逐篇对应课本的全量正文，87 张原图，18 套可动手的互动实验台。把初中数学的知识点连成一张能走、能查、能学的图谱。</p>
+    <div class="cta">
+      <a class="btn primary" href="https://ttbingo.github.io/junior-math-atlas/">打开在线版</a>
+      <a class="btn ghost" href="https://github.com/TTbingo/junior-math-atlas">查看源码</a>
+    </div>
+    <div class="shot">
+      <img src="assets/spa-home.png" alt="初中数学知识图谱应用首页，显示三领域节点图谱与知识点详情">
+      <div class="cap">真实界面 · 交互式螺旋图谱（83 节点）· 右侧为选中知识点的先修链</div>
+    </div>
+    <div class="stats">
+      <div class="stat" style="--c:var(--m1)"><b>83</b><span>篇全量正文 · 每篇 11 个板块</span></div>
+      <div class="stat" style="--c:var(--m2)"><b>87</b><span>张原创 SVG 配图 · 图文一一对应</span></div>
+      <div class="stat" style="--c:var(--m3)"><b>18</b><span>套互动实验台 · 拖动即见结论</span></div>
+    </div>
+  </div>
+
+  <section id="atlas">
+    <h2>三种看法，同一张图</h2>
+    <p class="lead">知识点之间不是并列关系。图谱按先修关系连边，你既能顺着螺旋走，也能按学期、按领域反查。</p>
+    <div class="features">
+      <div class="feature"><h3>🗺️ 交互式螺旋图谱</h3><p>83 个节点按册次铺开，连线表示先修依赖；点一个节点，先修链自动高亮。</p></div>
+      <div class="feature"><h3>📋 学期泳道</h3><p>手机上换成泳道视图，按七上到九下六册纵览，当前学期自动聚焦。</p></div>
+      <div class="feature"><h3>📚 按册反查</h3><p>从人教版六册目录倒查知识点，定位到章、节，和课本同步推进。</p></div>
+      <div class="feature"><h3>🎯 学习进度</h3><p>标记已掌握 / 需复习，进度本地保存，可导出导入 JSON 不丢数据。</p></div>
+    </div>
+  </section>
+
+  <section id="content">
+    <h2>三大领域，83 篇正文</h2>
+    <p class="lead">每篇正文都回答三件事：结论为什么成立、对应课本哪一节、遇到题按什么顺序想。</p>
+    <div class="dom">
+      <div class="dcard" style="--c:var(--m1);--s:var(--m1s)">
+        <div class="hd"><b>数与代数</b><em>39 篇</em></div>
+        <ul><li>有理数 · 代数式 · 整式的加减</li><li>数与式 · 方程与不等式</li><li>函数</li></ul>
+      </div>
+      <div class="dcard" style="--c:var(--m2);--s:var(--m2s)">
+        <div class="hd"><b>图形与几何</b><em>35 篇</em></div>
+        <ul><li>图形初步 · 三角形 · 四边形</li><li>圆 · 相似与投影</li><li>图形变换 · 锐角三角函数</li></ul>
+      </div>
+      <div class="dcard" style="--c:var(--m3);--s:var(--m3s)">
+        <div class="hd"><b>统计与概率</b><em>9 篇</em></div>
+        <ul><li>统计 · 数据调查与图表</li><li>概率 · 事件与频率</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="labs">
+    <h2>18 套互动实验台</h2>
+    <p class="lead">结论不是背下来的，是拖出来的。每套教具绑定对应知识点，调节参数即时看到结论如何变化。</p>
+    <div class="labs">
+      <div class="lab" style="--c:var(--m1)">📏 数轴 · 相反数与绝对值</div>
+      <div class="lab" style="--c:var(--m1)">🔀 不等式组求交集</div>
+      <div class="lab" style="--c:var(--m1)">📈 一次函数 y=kx+b</div>
+      <div class="lab" style="--c:var(--m1)">🅰️ 分式方程</div>
+      <div class="lab" style="--c:var(--m1)">⚡ 幂运算</div>
+      <div class="lab" style="--c:var(--m1)">📐 代数面积拼图</div>
+      <div class="lab" style="--c:var(--m2)">📐 平行线与角</div>
+      <div class="lab" style="--c:var(--m2)">🔺 勾股定理</div>
+      <div class="lab" style="--c:var(--m2)">🔷 相似三角形</div>
+      <div class="lab" style="--c:var(--m2)">⭕ 圆周角</div>
+      <div class="lab" style="--c:var(--m2)">🔄 图形变换</div>
+      <div class="lab" style="--c:var(--m2)">📍 中点与四边形</div>
+      <div class="lab" style="--c:var(--m2)">🎯 几何最值</div>
+      <div class="lab" style="--c:var(--m2)">📐 锐角三角函数</div>
+      <div class="lab" style="--c:var(--m3)">📊 统计量与分布</div>
+      <div class="lab" style="--c:var(--m1)">🎯 二次函数</div>
+      <div class="lab" style="--c:var(--m1)">Δ 判别式</div>
+      <div class="lab" style="--c:var(--m1)">↗ 反比例函数</div>
+    </div>
+  </section>
+
+  <section id="get">
+    <div class="get">
+      <h2>拿去就能用</h2>
+      <p style="color:#CBD5E1">纯静态、零外部依赖。断网双击 index.html 也能完整浏览，KaTeX 已本地化。</p>
+      <code>git clone https://github.com/TTbingo/junior-math-atlas.git</code>
+      <code>cd junior-math-atlas &amp;&amp; python build.py</code>
+      <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn primary" href="https://ttbingo.github.io/junior-math-atlas/">在线使用 ↗</a>
+        <a class="btn ghost" style="background:transparent;color:#fff;border-color:#475569" href="https://github.com/TTbingo/junior-math-atlas">GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>初中数学知识图谱 · 83 篇正文 / 87 张原图 / 18 套教具 · 人教版 2024</footer>
+</div>
+</body>
+</html>

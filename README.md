@@ -1,86 +1,101 @@
 # 初中数学知识图谱
 
-> **架构（2026-12-10 更新）**：站点已重构为单文件 SPA，`src/` 是唯一真相源，
-> `python build.py` 构建 `dist/index.html`（83 篇 / 87 图 / 12 教具全部内联，零外部依赖）。
-> 旧的 `content/` + `templates/` + `assets/` 多页面体系与构建器保留为 `build_legacy.py`，
-> 仅供历史追溯，不再维护。详见 `CLAUDE.md`。
+> 不是题库，是知识之间的路。83 篇逐篇对应课本的全量正文，87 张原图，18 套可动手的互动实验台——把初中数学的知识点连成一张能走、能查、能学的图谱。
 
-按初中数学的三大知识领域——**代数、几何、统计与概率**——组织站点。每个知识点回答三件事：**这个结论为什么成立**、**它对应课本的哪一节**、**遇到题该按什么顺序想**。
+[![在线使用](https://img.shields.io/badge/在线使用-GitHub%20Pages-2563EB?style=flat-square)](https://ttbingo.github.io/junior-math-atlas/)
+[![项目展示](https://img.shields.io/badge/项目展示-showcase-7C3AED?style=flat-square)](showcase/index.html)
+[![License](https://img.shields.io/badge/纯静态-零依赖-059669?style=flat-square)](src/)
 
-- 内容规模：3 大领域 / 15 主题 / **83 个知识点全部成稿** / 87 张配图
-- 教材定位：逐篇对应**人教版（2024 版）义务教育教科书·数学**的册次、章、节
-- 纯静态、零依赖：断网双击 `dist/index.html` 可完整浏览（KaTeX 已本地化）
+**线上入口**
+- GitHub Pages：<https://ttbingo.github.io/junior-math-atlas/>
+- WorkBuddy 主站：<https://junior-math-atlas.app.workbuddy.host/>（分享码 `LPSYJMHKMD`）
+- 项目展示页：[`showcase/index.html`](showcase/index.html)
 
-## 三大领域
+---
 
-| 领域 | 主题 | 主题数 | 知识点数 |
-|------|------|--------|----------|
-| 代数 | 有理数、代数式、整式的加减、数与式、方程与不等式、函数 | 6 | 37 |
-| 几何 | 图形的初步认识、三角形、四边形、圆、相似与投影、图形与变换、锐角三角函数 | 7 | 33 |
-| 统计与概率 | 统计、概率 | 2 | 9 |
+## 它是什么
 
-## 每个知识点的十一个板块
+按人教版（2024 版）义务教育教科书·数学七上至九下组织。每个知识点回答三件事：**这个结论为什么成立**、**它对应课本哪一节**、**遇到题该按什么顺序想**。知识点之间有先修连线，因此它是一张图，而不是一串并列的词条。
+
+| 规模 | 数量 | 说明 |
+|---|---|---|
+| 知识点正文 | **83 篇** | 数与代数 39 / 图形与几何 35 / 统计与概率 9 |
+| 原创配图 | **87 张** | SVG 矢量，图文与数值一一对应 |
+| 互动实验台 | **18 套** | 拖动参数即时看到结论变化 |
+| 覆盖册次 | **6 册** | 七上 23 / 七下 10 / 八上 10 / 八下 15 / 九上 14 / 九下 11 |
+
+## 三种看法，同一张图
+
+- **交互式螺旋图谱**：83 个节点按册次铺开，连线表示先修依赖；选中一个节点，它的先修链自动高亮。
+- **学期泳道**：手机上切换为按学期分道的清单视图，适合快速定位当前学到哪。
+- **按册反查 / 领域总览**：从教材册次或三大领域两个维度进入同一批内容。
+
+此外：**跨领域搜索**（支持同义词与常见误写）、**学习进度追踪**（localStorage 保存，可导入导出）、**深浅主题**、**学生自学 / 备课拓展**双模式、**URL 深链**（浏览器前进后退与书签可用）、**打印样式**。
+
+## 快速开始
+
+零外部依赖，纯静态。断网也能浏览。
+
+```bash
+# 直接用（不想构建）
+双击 dist/index.html
+
+# 从源码重建
+python build.py              # 生成 dist/index.html
+python build.py --check      # 只校验：83 篇 / 87 图 / id 唯一 / 切片边界
+```
+
+- `dist/index.html` 是构建产物，不入库，发布走 `gh-pages` 分支。
+- 旧的多页面体系（`content/` `templates/` `assets/`）与构建器 `build_legacy.py` 保留作历史追溯，**不再维护**。
+
+## 每篇正文的十一个板块
 
 | 板块 | 内容 |
 |---|---|
 | 说明 | 概念是什么、定义里每个条件为什么必要 |
 | 使用场景 | 这个知识在生活与中考里怎么用 |
 | 注意点 | 最容易忽略的边界条件 |
-| **教材定位** | 册次 · 第X章 章名 · X.Y 节名 + 与教材的对应关系及差异 |
-| **证明** | 每条一个「结论 N + 推理过程 + 关键一步」 |
+| **教材定位** | 册次 · 第 X 章 · X.Y 节，附与教材的对应关系及差异 |
+| **证明** | 每条按「结论 / 推理 / 关键一步」三层写，不用跳步话术 |
 | 解题思路 | 拿到题目先想什么、按什么顺序推 |
-| 按场景的例题 | 3 道起，每题场景不重复，答案逐题验算 |
+| 按场景的例题 | 3 道起，场景不重复，答案逐题验算 |
 | 常用推论 | 由本节结论能直接推出的结论 |
 | 易错点 | 「错在哪 / 为什么错 / 正确做法」三段对照 |
 | 直观理解 | 图示或类比，帮助形成直觉 |
-| **关联知识点** | 分**前置 / 后续 / 常一起考**三类，每类带关系说明 |
+| **关联知识点** | 分前置 / 后续 / 常一起考三类，每类带关系说明 |
 
-## 目录结构
+## 源码结构
+
+`src/` 是唯一真相源；`python build.py` 从中拼出单文件 `dist/index.html`。
 
 ```
-content/
-  modules.json       3 领域 / 15 主题 / 83 知识点清单（唯一定义，学习顺序=清单数组顺序；节 id 一经发布即固定，不随呈现顺序重排）
-  points/*.json      83 篇知识点正文
-  media/*.svg        87 张配图与领域脉络图
-  taxonomy.json      板块定义、领域、核心素养、场景枚举、禁用词
-  textbook.json      人教版（2024 版）六册 34 章目录，用于教材定位校验
-  standards.json     课标条目库
-  site.json          站名与副标题
-assets/              CSS / JS / 本地化 KaTeX
-templates/           HTML 模板
-build.py             单文件构建脚本（仅 Python 标准库）
-tools/               配图生成、内容体检、审计与批量脚本
-dist/                构建产物（不入库，走 gh-pages 分支）
+src/
+  shell.head.html      <head> 起始 + <style>
+  styles.css           CSS
+  shell.body.html      </style> ... <script>
+  app.js               图谱布局、渲染、18 套教具、搜索、进度、路由
+  data/
+    points.json        83 篇知识点（原始 JSON 文本）
+    media-svgs.json    87 张 SVG（原始 JSON 文本）
+  shell.foot.html      </script></body></html>
+build.py               构建脚本（仅 Python 标准库）
+design-demos/          展示页设计稿与方向卡
+showcase/              项目展示页（对外门面）
 ```
 
-## 本地使用
+**关键约束**：`src/data/*.json` 必须以原始 JSON 文本保存，不可反序列化后重新 `json.dumps`——原始数据含 `<\/span>` 等非标准转义，重新序列化会改变字节。`.gitattributes` 已锁定 `src/**` 与 HTML 为 LF，保证构建逐字节可复现。
 
-```bash
-python build.py                        # 构建 dist/
-python build.py --check                # 只校验：死链、裸公式、禁用词、板块齐全
-MATH_NO_CLEAN=1 python build.py        # 原地覆盖，不整树删 dist
-python tools/check_content.py          # 内容体检（教材定位、前置顺序、关联三类、概念超前）
-python tools/audit_site.py             # 结构与引用审计
-python tools/gen_geo_figs.py           # 重画几何配图
-```
+## 内容规范（旧体系追溯）
 
-## 内容规范（写新篇目前必读）
+以下内容规范属于旧多页面体系，保留供追溯；新体系改 `src/data/points.json` 时保持字段结构与文案口径不变即可：
 
-1. `sections` 是**字典**，十一个键齐全；`why.steps` 每条是 `{conclusion, proof, key}`——结论、推理、关键一步。
-2. **前置不再单设字段**：前置写在 `related` 里并标 `kind: "前置"`，`prerequisites` 由它派生。两处维护必然漂移。
-3. `related` 每条 `{id, kind, note}`，`kind` 只能是 `前置 / 后续 / 常一起考`，三类每类至少一条。
-   - 前置 = 学本文之前必须先会的；后续 = 学完接着用本文成果的；常一起考 = 中考常同题出现的。
-4. **每篇必须有 `textbook_ref`**，精确到节。note 只讲对应关系与差异，不复制定位行。
-   教材未单列的内容（尺规作图、中位线、梯形、将军饮马、隐圆、统计推断）要定位到它依赖的知识点并说明。
-5. 例题 3 道以上，场景取自 `taxonomy.scenes` 且同页不重复；每题 `solution` 写完整算式，`answer` 给结论。
-6. **正文禁止出现裸知识点 ID**（如 `m2-05-02`）：用 `[[m2-05-02]]` 标记，渲染层自动转成带链接的知识点名称。
-7. 禁用跳步话术：`显然`、`易证`、`不难看出`（初中允许写「证明」，但理由链要完整）。
-8. SVG 是 XML：文本中的 `<`、`>` 必须写成 `&lt;`、`&gt;`；图文尺寸要与 `media` 里的 `width/height` 一致。
-9. 领域脉络图的 `viewBox` 宽度固定 760，内置文字不小于 12px——图会被缩放到内容栏宽度显示。
+1. `sections` 是字典，板块齐全；`why.steps` 每条为 `{conclusion, proof, key}`。
+2. 前置写在 `related` 里标 `kind: "前置"`，由它派生，不单设字段。
+3. `related` 的 `kind` 只能是 `前置 / 后续 / 常一起考`，三类每类至少一条。
+4. 每篇必须有精确到节的 `textbook_ref`；教材未单列的内容定位到它依赖的知识点并说明。
+5. 例题 3 道以上，场景取自枚举且同页不重复，答案逐题验算。
+6. 正文禁止出现裸知识点 ID；用 `[[m2-05-02]]` 标记，渲染层转成链接。
+7. 禁用跳步话术：`显然`、`易证`、`不难看出`。
+8. SVG 是 XML：文本中的 `<`、`>` 写成 `&lt;`、`&gt;`。
 
-## 线上地址
-
-- 主站（WorkBuddy）：https://junior-math-atlas.app.workbuddy.host/（分享码 LPSYJMHKMD）
-- 备用（GitHub Pages）：<https://ttbingo.github.io/junior-math-atlas/>
-
-两处内容同步发布：主站用 workbuddy_sites_deploy，GitHub Pages 用 `python tools/deploy_ghpages.py`。
+完整规则见 [`CLAUDE.md`](CLAUDE.md)。
