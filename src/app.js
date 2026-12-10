@@ -19,7 +19,13 @@ const LAB_META = {
   circleangle:  { vol: '九上', dom: 'm2', title: '⭕ 圆周角与圆心角定理实验台', desc: '拖动圆周上动点 P 与弧度，实时验证圆周角恒等于同弧圆心角的一半。', mission: '把圆心角固定在 120°，沿优弧自由拖动点 P，看看圆周角 ∠APB 变不变？', sample: 'm2-04-02-central-inscribed-angles' },
   similar:      { vol: '九下', dom: 'm2', title: '🔍 相似三角形与位似缩放台', desc: '拖动相似比 k（0.5～2.0），实时对比边长比 k、周长比 k 与面积比 k²。', mission: '把相似比 k 调到 2.0，看看新三角形的面积变成了原三角形的几倍？', sample: 'm2-05-02-similar-triangles' },
   trig:         { vol: '九下', dom: 'm2', title: '🔺 锐角三角函数 sin/cos/tan 实验台', desc: '拖动锐角 α（含 30°/45°/60° 特殊角），实时查看对边/邻边/斜边比值与平方和。', mission: '依次点击 30°、45°、60°，观察 sin α 递增而 cos α 递减，且 sin²α+cos²α 恒为 1。', sample: 'm2-07-01-trig-ratios' },
-  stats:        { vol: '八下', dom: 'm3', title: '📊 平均数、中位数与方差实验台', desc: '拖动 5 个样本数据点，实时对比平均数、中位数与方差 s² 对离散程度的刻画。', mission: '把第 5 个数拉到 20（制造极端值），对比平均数和中位数谁被拉偏得更狠？', sample: 'm3-01-04-variance' }
+  stats:        { vol: '八下', dom: 'm3', title: '📊 平均数、中位数与方差实验台', desc: '拖动 5 个样本数据点，实时对比平均数、中位数与方差 s² 对离散程度的刻画。', mission: '把第 5 个数拉到 20（制造极端值），对比平均数和中位数谁被拉偏得更狠？', sample: 'm3-01-04-variance' },
+  extremum:     { vol: '九上', dom: 'm2', title: '🐎 将军饮马与折线最值实验台', desc: '拖动河岸动点 P，对比对称化直前后 PA + PB 与 |A′B| 的长度变化，锁定最短路径。', mission: '先打开对称点 A′ 与拉直连线，再把动点 P 拖到交点处（u = 4），看看 PA + PB 何时达到最小整数 15！', sample: 'm2-06-04-geometric-extremum' },
+  transform:    { vol: '八上', dom: 'm2', title: '🔄 图形三大变换与坐标规律台', desc: '切换轴对称、中心对称、90° 旋转与平移，拖动顶点 P(x, y) 实时观察像点坐标变换公式。', mission: '保持 P(3, 2)，依次切换「关于 x 轴」「关于 y 轴」「关于原点」「逆时针 90°」，记住横纵坐标的变号与互换规律！', sample: 'm2-06-03-transform-coordinates' },
+  algebraarea:  { vol: '八上', dom: 'm1', title: '🧱 乘法公式与整式面积拼图台', desc: '拖动边长 a 与 b，用彩色几何面积块直观证明完全平方公式与平方差割补公式。', mission: '在完全平方模式下把 a 设为 5、b 设为 2，看看漏掉中间两块橙色 ab 后面积会少多少！', sample: 'm1-01-02-integral-expressions' },
+  midpointquad: { vol: '八下', dom: 'm2', title: '🔷 中点四边形动态变形台', desc: '切换对角线相等、垂直或微调顶点，实时验证原四边形对角线如何决定中点四边形的形状。', mission: '依次点击「对角线相等」「对角线垂直」「相等且垂直」，观察内部中点四边形 EFGH 的形状切换！', sample: 'm2-03-04-trapezoid' },
+  fraceq:       { vol: '八上', dom: 'm1', title: '🕳️ 分式方程「挖洞与增根」检测台', desc: '调节禁区洞 a 与参数 k，在数轴上亲眼看到去分母后的解何时正好掉进分母为 0 的红洞。', mission: '保持分母禁区 a = 2，把参数 k 调到 2，观察整式方程的解为何会触发「增根警报」！', sample: 'm1-02-05-fractional-equation' },
+  power:        { vol: '七上', dom: 'm1', title: '⚡ 乘方符号陷阱与科学记数法移位台', desc: '对比 (−a)ⁿ 与 −aⁿ 的括号生死线，并演练科学记数法 a × 10ⁿ 的小数点左右搬家规律。', mission: '在符号对比模式下把指数 n 从 3 拖到 4，观察 (−a)ⁿ 翻正而 −aⁿ 为什么永远带负号！', sample: 'm1-00-07-rational-power-scientific' }
 };
 
 const SEARCH_SYNONYMS = {
@@ -56,7 +62,7 @@ const STATE = {
   selectedId: 'm1-03-05-quadratic-function',
   activeVol: '九上', goalVol: '九上', detailId: 'm1-03-05-quadratic-function',
   history: [], progress: {},
-  // 12 Junior Labs state
+  // 18 Junior Labs state
   nlA: -4, nlB: 3,
   iqA: -1, iqB: 3, iqOp1: '>', iqOp2: '<=',
   linK: 1.5, linB: 1,
@@ -68,7 +74,14 @@ const STATE = {
   caCenter: 110, caP: 240,
   simK: 1.5,
   trigDeg: 30,
-  stVals: [6, 8, 9, 10, 12]
+  stVals: [6, 8, 9, 10, 12],
+  // 6 newly added Junior Labs state
+  exU: 8, exSym: true,
+  trMode: 'x', trX: 3, trY: 2,
+  aaMode: 'sq', aaA: 5, aaB: 2,
+  mqPreset: 'any', mqShift: 0,
+  feA: 2, feK: 2,
+  pwMode: 'sign', pwBase: 2, pwExp: 4, pwSciM: 3.14, pwSciE: 5
 };
 
 try {
@@ -561,7 +574,7 @@ function renderDetailSide() {
   side.querySelectorAll('[data-djump]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); jumpToSection(a.getAttribute('data-djump')); }));
 }
 
-/* ============ 12 JUNIOR HIGH INTERACTIVE VIRTUAL MANIPULATIVES ============ */
+/* ============ 18 JUNIOR HIGH INTERACTIVE VIRTUAL MANIPULATIVES ============ */
 function svgHelper(id) {
   const svg = document.getElementById(id), ns = 'http://www.w3.org/2000/svg';
   svg.innerHTML = '';
@@ -694,6 +707,88 @@ function mountLab(kind) {
     </div><div class="lab-canvas"><svg id="lab-svg" viewBox="0 0 640 190" style="width:100%;height:auto;display:block"></svg></div><div class="lab-readout" id="lab-out"></div>`;
     m.querySelectorAll('[data-svi]').forEach(r => r.addEventListener('input', e => { STATE.stVals[+r.getAttribute('data-svi')] = +e.target.value; drawStats(); }));
     drawStats();
+  } else if (kind === 'extremum') {
+    m.innerHTML = `<div class="lab-controls two">
+      <div class="ctrl-box"><div class="ctrl-lbl"><span>拖动河岸动点 P 位置 (u)</span><span id="l-exu">${STATE.exU.toFixed(1)}</span></div><input type="range" id="r-exu" min="-1" max="13" step="0.5" value="${STATE.exU}"></div>
+      <div class="ctrl-box"><div class="ctrl-lbl"><span>辅助线与最值定位</span><span>将军饮马通法</span></div>
+        <div class="k-btns"><button class="k-btn ${STATE.exSym?'active':''}" id="b-exsym">对称点 A′ 与拉直连线</button><button class="k-btn" id="b-exopt">一键定位最短点 P*</button></div></div>
+    </div><div class="lab-canvas"><svg id="lab-svg" viewBox="0 0 640 232" style="width:100%;height:auto;display:block"></svg></div><div class="lab-readout" id="lab-out"></div>`;
+    const r = m.querySelector('#r-exu');
+    r.addEventListener('input', () => { STATE.exU = +r.value; drawExtremum(); });
+    m.querySelector('#b-exsym').addEventListener('click', e => { STATE.exSym = !STATE.exSym; e.currentTarget.classList.toggle('active', STATE.exSym); drawExtremum(); });
+    m.querySelector('#b-exopt').addEventListener('click', () => { STATE.exU = 4; STATE.exSym = true; r.value = 4; m.querySelector('#b-exsym').classList.add('active'); drawExtremum(); });
+    drawExtremum();
+  } else if (kind === 'transform') {
+    const modes = [['x','关于 x 轴对称'],['y','关于 y 轴对称'],['o','关于原点对称'],['r90','逆时针旋转 90°'],['t','平移(左3下2)']];
+    m.innerHTML = `<div class="lab-controls">
+      <div class="ctrl-box"><div class="ctrl-lbl"><span>变换类型</span><span>三大全等变换</span></div>
+        <div class="k-btns">${modes.map(([k,lbl])=>`<button class="k-btn ${STATE.trMode===k?'active':''}" data-trm="${k}">${lbl}</button>`).join('')}</div></div>
+      <div class="ctrl-box"><div class="ctrl-lbl"><span>顶点 P 横坐标 x</span><span id="l-trx">${STATE.trX}</span></div><input type="range" id="r-trx" min="1" max="4" step="1" value="${STATE.trX}"></div>
+      <div class="ctrl-box"><div class="ctrl-lbl"><span>顶点 P 纵坐标 y</span><span id="l-try">${STATE.trY}</span></div><input type="range" id="r-try" min="1" max="4" step="1" value="${STATE.trY}"></div>
+    </div><div class="lab-canvas"><svg id="lab-svg" viewBox="0 0 640 236" style="width:100%;height:auto;display:block"></svg></div><div class="lab-readout" id="lab-out"></div>`;
+    m.querySelectorAll('[data-trm]').forEach(b => b.addEventListener('click', () => { STATE.trMode = b.getAttribute('data-trm'); m.querySelectorAll('[data-trm]').forEach(x=>x.classList.toggle('active', x===b)); drawTransform(); }));
+    m.querySelector('#r-trx').addEventListener('input', e => { STATE.trX = +e.target.value; drawTransform(); });
+    m.querySelector('#r-try').addEventListener('input', e => { STATE.trY = +e.target.value; drawTransform(); });
+    drawTransform();
+  } else if (kind === 'algebraarea') {
+    m.innerHTML = `<div class="lab-controls">
+      <div class="ctrl-box"><div class="ctrl-lbl"><span>公式模式</span><span>数形结合证明</span></div>
+        <div class="k-btns"><button class="k-btn ${STATE.aaMode==='sq'?'active':''}" data-aam="sq">完全平方 (a+b)²</button><button class="k-btn ${STATE.aaMode==='diff'?'active':''}" data-aam="diff">平方差 a²−b²</button></div></div>
+      <div class="ctrl-box"><div class="ctrl-lbl"><span>大边长 a</span><span id="l-aaa">${STATE.aaA}</span></div><input type="range" id="r-aaa" min="3" max="7" value="${STATE.aaA}"></div>
+      <div class="ctrl-box"><div class="ctrl-lbl"><span>小边长 b</span><span id="l-aab">${STATE.aaB}</span></div><input type="range" id="r-aab" min="1" max="4" value="${STATE.aaB}"></div>
+    </div><div class="lab-canvas"><svg id="lab-svg" viewBox="0 0 640 226" style="width:100%;height:auto;display:block"></svg></div><div class="lab-readout" id="lab-out"></div>`;
+    const ra = m.querySelector('#r-aaa'), rb = m.querySelector('#r-aab');
+    m.querySelectorAll('[data-aam]').forEach(b => b.addEventListener('click', () => { STATE.aaMode = b.getAttribute('data-aam'); m.querySelectorAll('[data-aam]').forEach(x=>x.classList.toggle('active', x===b)); drawAlgebraArea(); }));
+    ra.addEventListener('input', () => { STATE.aaA = +ra.value; if (STATE.aaMode === 'diff' && STATE.aaB >= STATE.aaA) { STATE.aaB = STATE.aaA - 1; rb.value = STATE.aaB; } drawAlgebraArea(); });
+    rb.addEventListener('input', () => { STATE.aaB = +rb.value; if (STATE.aaMode === 'diff' && STATE.aaB >= STATE.aaA) { STATE.aaA = STATE.aaB + 1; ra.value = STATE.aaA; } drawAlgebraArea(); });
+    drawAlgebraArea();
+  } else if (kind === 'midpointquad') {
+    const ps = [['any','任意四边形'],['eq','对角线相等'],['perp','对角线垂直'],['both','相等且垂直']];
+    m.innerHTML = `<div class="lab-controls two">
+      <div class="ctrl-box"><div class="ctrl-lbl"><span>原四边形对角线条件</span><span>决定 EFGH 形状</span></div>
+        <div class="k-btns">${ps.map(([k,lbl])=>`<button class="k-btn ${STATE.mqPreset===k?'active':''}" data-mqp="${k}">${lbl}</button>`).join('')}</div></div>
+      <div class="ctrl-box"><div class="ctrl-lbl"><span>微调顶点 C 水平偏移</span><span id="l-mqs">${STATE.mqShift}</span></div><input type="range" id="r-mqs" min="-60" max="60" step="5" value="${STATE.mqShift}"></div>
+    </div><div class="lab-canvas"><svg id="lab-svg" viewBox="0 0 640 226" style="width:100%;height:auto;display:block"></svg></div><div class="lab-readout" id="lab-out"></div>`;
+    const rs = m.querySelector('#r-mqs');
+    m.querySelectorAll('[data-mqp]').forEach(b => b.addEventListener('click', () => { STATE.mqPreset = b.getAttribute('data-mqp'); STATE.mqShift = 0; rs.value = 0; m.querySelectorAll('[data-mqp]').forEach(x=>x.classList.toggle('active', x===b)); drawMidpointQuad(); }));
+    rs.addEventListener('input', () => { STATE.mqShift = +rs.value; drawMidpointQuad(); });
+    drawMidpointQuad();
+  } else if (kind === 'fraceq') {
+    m.innerHTML = `<div class="lab-controls two">
+      <div class="ctrl-box"><div class="ctrl-lbl"><span>分母禁区洞 a（x ≠ a）</span><span id="l-fea">${STATE.feA}</span></div><input type="range" id="r-fea" min="-2" max="4" value="${STATE.feA}"></div>
+      <div class="ctrl-box"><div class="ctrl-lbl"><span>右侧分子参数 k</span><span id="l-fek">${STATE.feK}</span></div><input type="range" id="r-fek" min="-3" max="5" value="${STATE.feK}"></div>
+    </div><div class="lab-canvas"><svg id="lab-svg" viewBox="0 0 640 190" style="width:100%;height:auto;display:block"></svg></div><div class="lab-readout" id="lab-out"></div>`;
+    m.querySelector('#r-fea').addEventListener('input', e => { STATE.feA = +e.target.value; drawFracEq(); });
+    m.querySelector('#r-fek').addEventListener('input', e => { STATE.feK = +e.target.value; drawFracEq(); });
+    drawFracEq();
+  } else if (kind === 'power') {
+    m.innerHTML = `<div class="lab-controls">
+      <div class="ctrl-box"><div class="ctrl-lbl"><span>实验模式</span><span>七上高频易错</span></div>
+        <div class="k-btns"><button class="k-btn ${STATE.pwMode==='sign'?'active':''}" data-pwm="sign">(−a)ⁿ 与 −aⁿ 对比</button><button class="k-btn ${STATE.pwMode==='sci'?'active':''}" data-pwm="sci">科学记数法移位</button></div></div>
+      <div class="ctrl-box" id="pw-c1"><div class="ctrl-lbl"><span id="pw-l1t">底数 a</span><span id="l-pwb">${STATE.pwBase}</span></div><input type="range" id="r-pwb" min="2" max="5" value="${STATE.pwBase}"></div>
+      <div class="ctrl-box" id="pw-c2"><div class="ctrl-lbl"><span id="pw-l2t">指数 n</span><span id="l-pwe">${STATE.pwExp}</span></div><input type="range" id="r-pwe" min="1" max="6" value="${STATE.pwExp}"></div>
+    </div><div class="lab-canvas"><svg id="lab-svg" viewBox="0 0 640 206" style="width:100%;height:auto;display:block"></svg></div><div class="lab-readout" id="lab-out"></div>`;
+    const rb = m.querySelector('#r-pwb'), re = m.querySelector('#r-pwe');
+    function syncPwCtrls() {
+      const isSign = STATE.pwMode === 'sign';
+      m.querySelector('#pw-l1t').textContent = isSign ? '底数 a' : '系数 a（1 ≤ a < 10）';
+      rb.min = isSign ? 2 : 1; rb.max = isSign ? 5 : 3; rb.value = isSign ? STATE.pwBase : (STATE.pwSciM === 2.5 ? 1 : STATE.pwSciM === 3.14 ? 2 : 3);
+      m.querySelector('#pw-l2t').textContent = isSign ? '指数 n' : '10 的指数 n';
+      re.min = isSign ? 1 : -5; re.max = isSign ? 6 : 6; re.value = isSign ? STATE.pwExp : STATE.pwSciE;
+    }
+    m.querySelectorAll('[data-pwm]').forEach(b => b.addEventListener('click', () => { STATE.pwMode = b.getAttribute('data-pwm'); m.querySelectorAll('[data-pwm]').forEach(x=>x.classList.toggle('active', x===b)); syncPwCtrls(); drawPower(); }));
+    rb.addEventListener('input', () => {
+      if (STATE.pwMode === 'sign') STATE.pwBase = +rb.value;
+      else STATE.pwSciM = [2.5, 3.14, 6.08][+rb.value - 1];
+      drawPower();
+    });
+    re.addEventListener('input', () => {
+      if (STATE.pwMode === 'sign') STATE.pwExp = +re.value;
+      else STATE.pwSciE = +re.value;
+      drawPower();
+    });
+    syncPwCtrls();
+    drawPower();
   }
 }
 
@@ -944,6 +1039,361 @@ function drawStats() {
   add('text', { x: 580, y: ym + 4, fill: 'var(--err)', 'font-size': 11.5, 'font-weight': 800 }).textContent = '均 ' + mean.toFixed(1);
   add('line', { x1: 50, y1: ymed, x2: 575, y2: ymed, stroke: 'var(--m2)', 'stroke-width': 2, 'stroke-dasharray': '3 3' });
   document.getElementById('lab-out').innerHTML = `平均数 x̄ = <strong>${mean.toFixed(2)}</strong> ｜ 中位数 = <strong>${med}</strong> ｜ 极差 = <strong>${sorted[4]-sorted[0]}</strong> ｜ 方差 s² = <strong>${variance.toFixed(2)}</strong>（数据越分散，方差越大）。`;
+}
+
+function fmtNum(v) {
+  if (Object.is(v, -0) || v === 0) return '0';
+  return v < 0 ? '−' + String(Math.abs(v)) : String(v);
+}
+
+function drawExtremum() {
+  const u = STATE.exU, showSym = STATE.exSym;
+  document.getElementById('l-exu').textContent = u.toFixed(1);
+  const add = svgHelper('lab-svg');
+  // River at y = 148, scale = 20px/unit, A=(0,3), B=(12,6), A'=(0,-3) => |A′B| = sqrt(12^2+9^2) = 15, optimal P* at u = 4
+  const yR = 148, sc = 20, x0 = 180;
+  const ax = x0, ay = yR - 3 * sc;         // (180, 88)
+  const bx = x0 + 12 * sc, by = yR - 6 * sc; // (420, 28)
+  const apx = x0, apy = yR + 3 * sc;       // (180, 208)
+  const px = x0 + u * sc, py = yR;
+  const optX = x0 + 4 * sc;
+
+  // River band & line
+  add('rect', { x: 40, y: yR - 4, width: 560, height: 8, rx: 4, fill: 'var(--m1-soft)' });
+  add('line', { x1: 40, y1: yR, x2: 600, y2: yR, stroke: 'var(--m1)', 'stroke-width': 2.2 });
+  add('text', { x: 596, y: yR - 10, 'text-anchor': 'end', fill: 'var(--m1)', 'font-size': 11.5, 'font-weight': 700 }).textContent = '河岸直线 l';
+
+  // Vertical distances from A and B to river
+  add('line', { x1: ax, y1: ay, x2: ax, y2: yR, stroke: 'var(--line-strong)', 'stroke-width': 1.4, 'stroke-dasharray': '3 3' });
+  add('text', { x: ax - 10, y: (ay + yR)/2 + 4, 'text-anchor': 'end', fill: 'var(--text-faint)', 'font-size': 11 }).textContent = '3';
+  add('line', { x1: bx, y1: by, x2: bx, y2: yR, stroke: 'var(--line-strong)', 'stroke-width': 1.4, 'stroke-dasharray': '3 3' });
+  add('text', { x: bx + 10, y: (by + yR)/2 + 4, fill: 'var(--text-faint)', 'font-size': 11 }).textContent = '6';
+
+  if (showSym) {
+    add('line', { x1: ax, y1: yR, x2: apx, y2: apy, stroke: 'var(--m3)', 'stroke-width': 1.6, 'stroke-dasharray': '4 3' });
+    add('rect', { x: ax, y: yR, width: 9, height: 9, fill: 'none', stroke: 'var(--m3)', 'stroke-width': 1.3 });
+    add('text', { x: apx - 10, y: (yR + apy)/2 + 4, 'text-anchor': 'end', fill: 'var(--m3)', 'font-size': 11 }).textContent = '3';
+    // Straightened segment A'B
+    add('line', { x1: apx, y1: apy, x2: bx, y2: by, stroke: 'var(--m2)', 'stroke-width': 2.2, 'stroke-dasharray': '6 4' });
+    // Reflection PA'
+    add('line', { x1: px, y1: py, x2: apx, y2: apy, stroke: 'var(--m3)', 'stroke-width': 1.8, 'stroke-dasharray': '4 3', opacity: 0.75 });
+    add('circle', { cx: apx, cy: apy, r: 6.5, fill: 'var(--m3)' });
+    add('text', { x: apx + 12, y: apy + 5, fill: 'var(--m3)', 'font-size': 12.5, 'font-weight': 800 }).textContent = "A′（A 的对称点）";
+    // Optimal P* marker
+    add('circle', { cx: optX, cy: yR, r: 5, fill: 'none', stroke: 'var(--m2)', 'stroke-width': 2 });
+    add('text', { x: optX, y: yR + 18, 'text-anchor': 'middle', fill: 'var(--m2)', 'font-size': 11, 'font-weight': 800 }).textContent = 'P*(最优)';
+  }
+
+  const pa = Math.hypot(u, 3), pb = Math.hypot(12 - u, 6), total = pa + pb;
+  const isOpt = Math.abs(u - 4) < 0.01;
+
+  // Path AP and PB
+  add('line', { x1: ax, y1: ay, x2: px, y2: py, stroke: isOpt ? 'var(--m2)' : 'var(--err)', 'stroke-width': 2.8 });
+  add('line', { x1: px, y1: py, x2: bx, y2: by, stroke: isOpt ? 'var(--m2)' : 'var(--warn)', 'stroke-width': 2.8 });
+
+  // Endpoints A, B, P
+  add('circle', { cx: ax, cy: ay, r: 6.5, fill: 'var(--m1)' });
+  add('text', { x: ax - 10, y: ay - 10, 'text-anchor': 'middle', fill: 'var(--m1)', 'font-size': 12.5, 'font-weight': 800 }).textContent = 'A';
+  add('circle', { cx: bx, cy: by, r: 6.5, fill: 'var(--m1)' });
+  add('text', { x: bx + 12, y: by + 4, fill: 'var(--m1)', 'font-size': 12.5, 'font-weight': 800 }).textContent = 'B';
+  add('circle', { cx: px, cy: py, r: 7.5, fill: isOpt ? 'var(--m2)' : 'var(--err)', stroke: 'var(--surface)', 'stroke-width': 2 });
+  add('text', { x: px, y: py - 13, 'text-anchor': 'middle', fill: isOpt ? 'var(--m2)' : 'var(--err)', 'font-size': 12.5, 'font-weight': 800 }).textContent = `P(${u.toFixed(1)})`;
+
+  // Info card on right
+  add('rect', { x: 465, y: 162, width: 155, height: 56, rx: 8, fill: isOpt ? 'var(--m2-soft)' : 'var(--surface-2)', stroke: isOpt ? 'var(--m2)' : 'var(--line)' });
+  add('text', { x: 542, y: 184, 'text-anchor': 'middle', fill: isOpt ? 'var(--m2)' : 'var(--title)', 'font-size': 12.5, 'font-weight': 800 }).textContent = `PA + PB = ${total.toFixed(2)}`;
+  add('text', { x: 542, y: 205, 'text-anchor': 'middle', fill: 'var(--text-sub)', 'font-size': 11.5, 'font-weight': 700 }).textContent = isOpt ? '✓ 命中最小值 |A′B|=15' : '理论最小值 |A′B| = 15';
+
+  document.getElementById('lab-out').innerHTML = `PA = <strong>${pa.toFixed(2)}</strong>，PB = <strong>${pb.toFixed(2)}</strong>，折线总长 PA + PB = <strong>${total.toFixed(2)}</strong>（理论最短 |A′B| = √(12²+9²) = <strong>15</strong>）${isOpt ? ' —— <strong style="color:var(--m2)">🎯 命中最小值！A′、P、B 三点共线，PA + PB = PA′ + PB = |A′B|！</strong>' : '（继续拖动 P 逼近 u = 4 看看三点共线瞬间）'}`;
+}
+
+function drawTransform() {
+  const mode = STATE.trMode, x = STATE.trX, y = STATE.trY;
+  document.getElementById('l-trx').textContent = x;
+  document.getElementById('l-try').textContent = y;
+  const add = svgHelper('lab-svg'), ox = 290, oy = 118, sc = 22;
+  drawAxes(add, ox, oy, sc, sc, 580, 236);
+
+  const mapPt = ([px, py]) => {
+    if (mode === 'x') return [px, -py];
+    if (mode === 'y') return [-px, py];
+    if (mode === 'o') return [-px, -py];
+    if (mode === 'r90') return [-py, px];
+    return [px - 3, py - 2];
+  };
+  const ruleText = {
+    x: '(x, y) → (x, −y)（横不变，纵反号）',
+    y: '(x, y) → (−x, y)（纵不变，横反号）',
+    o: '(x, y) → (−x, −y)（横纵全反号）',
+    r90: '(x, y) → (−y, x)（横纵互换，新横反号）',
+    t: '(x, y) → (x − 3, y − 2)（左减右加，上加下减）'
+  }[mode];
+
+  const orig = [[x, y], [x - 1, y - 1], [x + 1, y - 1]];
+  const img = orig.map(mapPt);
+  const toSvg = ([px, py]) => [ox + px * sc, oy - py * sc];
+
+  // Symmetry axis highlight
+  if (mode === 'x') add('line', { x1: 16, y1: oy, x2: 564, y2: oy, stroke: 'var(--warn)', 'stroke-width': 3, opacity: 0.6 });
+  if (mode === 'y') add('line', { x1: ox, y1: 12, x2: ox, y2: 224, stroke: 'var(--warn)', 'stroke-width': 3, opacity: 0.6 });
+  if (mode === 'o' || mode === 'r90') add('circle', { cx: ox, cy: oy, r: 5, fill: 'var(--warn)' });
+
+  const oPts = orig.map(toSvg), iPts = img.map(toSvg);
+  // Correspondence dashed line P -> P'
+  add('line', { x1: oPts[0][0], y1: oPts[0][1], x2: iPts[0][0], y2: iPts[0][1], stroke: 'var(--m3)', 'stroke-width': 1.8, 'stroke-dasharray': '5 3' });
+
+  // Original triangle
+  add('polygon', { points: oPts.map(p=>p.join(',')).join(' '), fill: 'var(--m1-soft)', stroke: 'var(--m1)', 'stroke-width': 2.2 });
+  // Image triangle
+  add('polygon', { points: iPts.map(p=>p.join(',')).join(' '), fill: 'var(--m2-soft)', stroke: 'var(--m2)', 'stroke-width': 2.2 });
+
+  // Highlight P and P'
+  add('circle', { cx: oPts[0][0], cy: oPts[0][1], r: 5.5, fill: 'var(--m1)' });
+  add('text', { x: oPts[0][0] + 8, y: oPts[0][1] - 8, fill: 'var(--m1)', 'font-size': 12, 'font-weight': 800 }).textContent = `P(${fmtNum(orig[0][0])}, ${fmtNum(orig[0][1])})`;
+
+  add('circle', { cx: iPts[0][0], cy: iPts[0][1], r: 5.5, fill: 'var(--m2)' });
+  const dxLbl = iPts[0][0] < ox ? -8 : 8;
+  const anchorLbl = iPts[0][0] < ox ? 'end' : 'start';
+  const dyLbl = iPts[0][1] > oy ? 16 : -8;
+  add('text', { x: iPts[0][0] + dxLbl, y: iPts[0][1] + dyLbl, 'text-anchor': anchorLbl, fill: 'var(--m2)', 'font-size': 12, 'font-weight': 800 }).textContent = `P'(${fmtNum(img[0][0])}, ${fmtNum(img[0][1])})`;
+
+  // Legend badge right side
+  add('text', { x: 630, y: 36, 'text-anchor': 'end', fill: 'var(--m1)', 'font-size': 12, 'font-weight': 800 }).textContent = '■ 原图形 △PQR';
+  add('text', { x: 630, y: 56, 'text-anchor': 'end', fill: 'var(--m2)', 'font-size': 12, 'font-weight': 800 }).textContent = "■ 变换像 △P'Q'R'";
+
+  document.getElementById('lab-out').innerHTML = `坐标映射规律：<strong>${ruleText}</strong> ｜ 顶点代入：P(${fmtNum(x)}, ${fmtNum(y)}) → <strong style="color:var(--m2)">P'(${fmtNum(img[0][0])}, ${fmtNum(img[0][1])})</strong>（形状与大小完全不变，△PQR ≌ △P'Q'R'）。`;
+}
+
+function drawAlgebraArea() {
+  const mode = STATE.aaMode;
+  let a = STATE.aaA, b = STATE.aaB;
+  if (mode === 'diff' && b >= a) b = a - 1;
+  document.getElementById('l-aaa').textContent = a;
+  document.getElementById('l-aab').textContent = b;
+  const add = svgHelper('lab-svg');
+
+  if (mode === 'sq') {
+    const sc = 160 / (a + b), wa = a * sc, wb = b * sc, x0 = 60, y0 = 32;
+    // a^2
+    add('rect', { x: x0, y: y0, width: wa, height: wa, fill: 'var(--m1-soft)', stroke: 'var(--m1)', 'stroke-width': 2 });
+    add('text', { x: x0 + wa/2, y: y0 + wa/2 + 5, 'text-anchor': 'middle', fill: 'var(--m1)', 'font-size': 14, 'font-weight': 800 }).textContent = `a² = ${a*a}`;
+    // top-right ab
+    add('rect', { x: x0 + wa, y: y0, width: wb, height: wa, fill: 'var(--warn-soft)', stroke: 'var(--warn)', 'stroke-width': 2 });
+    add('text', { x: x0 + wa + wb/2, y: y0 + wa/2 + 4, 'text-anchor': 'middle', fill: 'var(--warn-text)', 'font-size': 12, 'font-weight': 800 }).textContent = `ab=${a*b}`;
+    // bottom-left ab
+    add('rect', { x: x0, y: y0 + wa, width: wa, height: wb, fill: 'var(--warn-soft)', stroke: 'var(--warn)', 'stroke-width': 2 });
+    add('text', { x: x0 + wa/2, y: y0 + wa + wb/2 + 4, 'text-anchor': 'middle', fill: 'var(--warn-text)', 'font-size': 12, 'font-weight': 800 }).textContent = `ab=${a*b}`;
+    // b^2
+    add('rect', { x: x0 + wa, y: y0 + wa, width: wb, height: wb, fill: 'var(--m2-soft)', stroke: 'var(--m2)', 'stroke-width': 2 });
+    add('text', { x: x0 + wa + wb/2, y: y0 + wa + wb/2 + 4, 'text-anchor': 'middle', fill: 'var(--m2)', 'font-size': 11.5, 'font-weight': 800 }).textContent = `b²=${b*b}`;
+
+    // Dimension labels
+    add('text', { x: x0 + wa/2, y: y0 - 8, 'text-anchor': 'middle', fill: 'var(--m1)', 'font-size': 12, 'font-weight': 700 }).textContent = `a = ${a}`;
+    add('text', { x: x0 + wa + wb/2, y: y0 - 8, 'text-anchor': 'middle', fill: 'var(--m2)', 'font-size': 12, 'font-weight': 700 }).textContent = `b = ${b}`;
+    add('text', { x: x0 - 10, y: y0 + wa/2 + 4, 'text-anchor': 'end', fill: 'var(--m1)', 'font-size': 12, 'font-weight': 700 }).textContent = `a=${a}`;
+    add('text', { x: x0 - 10, y: y0 + wa + wb/2 + 4, 'text-anchor': 'end', fill: 'var(--m2)', 'font-size': 12, 'font-weight': 700 }).textContent = `b=${b}`;
+
+    // Right-side formula & pitfall breakdown
+    add('rect', { x: 266, y: 36, width: 344, height: 152, rx: 10, fill: 'var(--surface-2)', stroke: 'var(--line)' });
+    add('text', { x: 286, y: 66, fill: 'var(--title)', 'font-size': 14.5, 'font-weight': 800 }).textContent = `(a + b)² = a² + 2ab + b²`;
+    add('text', { x: 286, y: 96, fill: 'var(--m1)', 'font-size': 13, 'font-weight': 700 }).textContent = `(${a} + ${b})² = ${(a+b)*(a+b)}`;
+    add('text', { x: 286, y: 124, fill: 'var(--text-sub)', 'font-size': 12.5, 'font-weight': 700 }).textContent = `= ${a*a} (蓝) + 2×${a*b} (橙) + ${b*b} (绿) = ${a*a + 2*a*b + b*b}`;
+    add('text', { x: 286, y: 162, fill: 'var(--err)', 'font-size': 12.5, 'font-weight': 800 }).textContent = `⚠ 易错警示：若误写为 a²+b²=${a*a+b*b}，漏掉了 2ab = ${2*a*b}！`;
+
+    document.getElementById('lab-out').innerHTML = `完全平方几何证明：(${a} + ${b})² = <strong>${(a+b)*(a+b)}</strong> = ${a*a} + 2×${a*b} + ${b*b}，两块橙色长方形面积之和 <strong>2ab = ${2*a*b}</strong> 绝不能漏写！`;
+  } else {
+    const sc = 150 / a, wa = a * sc, wb = b * sc, wdiff = (a - b) * sc;
+    const x1 = 46, y1 = 36;
+    // Left: a^2 with b^2 cut out
+    add('rect', { x: x1, y: y1, width: wa, height: wdiff, fill: 'var(--m1-soft)', stroke: 'var(--m1)', 'stroke-width': 2 });
+    add('text', { x: x1 + wa/2, y: y1 + wdiff/2 + 4, 'text-anchor': 'middle', fill: 'var(--m1)', 'font-size': 12, 'font-weight': 800 }).textContent = `a(a−b)=${a*(a-b)}`;
+    add('rect', { x: x1, y: y1 + wdiff, width: wdiff, height: wb, fill: 'var(--warn-soft)', stroke: 'var(--warn)', 'stroke-width': 2 });
+    add('text', { x: x1 + wdiff/2, y: y1 + wdiff + wb/2 + 4, 'text-anchor': 'middle', fill: 'var(--warn-text)', 'font-size': 11, 'font-weight': 800 }).textContent = `b(a−b)=${b*(a-b)}`;
+    add('rect', { x: x1 + wdiff, y: y1 + wdiff, width: wb, height: wb, fill: 'none', stroke: 'var(--err)', 'stroke-width': 1.8, 'stroke-dasharray': '4 3' });
+    add('text', { x: x1 + wdiff + wb/2, y: y1 + wdiff + wb/2 + 4, 'text-anchor': 'middle', fill: 'var(--err)', 'font-size': 11, 'font-weight': 700 }).textContent = `剪去 b²=${b*b}`;
+    add('text', { x: x1 + wa/2, y: y1 + wa + 18, 'text-anchor': 'middle', fill: 'var(--title)', 'font-size': 12, 'font-weight': 800 }).textContent = `剩余面积 a² − b² = ${a*a - b*b}`;
+
+    // Arrow
+    add('text', { x: 250, y: 112, 'text-anchor': 'middle', fill: 'var(--m2)', 'font-size': 13, 'font-weight': 800 }).textContent = '旋转拼接 →';
+
+    // Right: (a+b) by (a-b) rectangle
+    const sc2 = Math.min(sc, 260 / (a + b));
+    const rw1 = a * sc2, rw2 = b * sc2, rh = (a - b) * sc2, x2 = 310, y2 = 112 - rh / 2;
+    add('rect', { x: x2, y: y2, width: rw1, height: rh, fill: 'var(--m1-soft)', stroke: 'var(--m1)', 'stroke-width': 2 });
+    add('text', { x: x2 + rw1/2, y: y2 + rh/2 + 4, 'text-anchor': 'middle', fill: 'var(--m1)', 'font-size': 12, 'font-weight': 800 }).textContent = `a = ${a}`;
+    add('rect', { x: x2 + rw1, y: y2, width: rw2, height: rh, fill: 'var(--warn-soft)', stroke: 'var(--warn)', 'stroke-width': 2 });
+    add('text', { x: x2 + rw1 + rw2/2, y: y2 + rh/2 + 4, 'text-anchor': 'middle', fill: 'var(--warn-text)', 'font-size': 12, 'font-weight': 800 }).textContent = `b = ${b}`;
+    add('text', { x: x2 + (rw1+rw2)/2, y: y2 - 10, 'text-anchor': 'middle', fill: 'var(--m2)', 'font-size': 12.5, 'font-weight': 800 }).textContent = `总长 a + b = ${a+b}`;
+    add('text', { x: x2 + rw1 + rw2 + 10, y: y2 + rh/2 + 4, fill: 'var(--m2)', 'font-size': 12, 'font-weight': 800 }).textContent = `宽 a−b=${a-b}`;
+    add('text', { x: x2 + (rw1+rw2)/2, y: y2 + rh + 22, 'text-anchor': 'middle', fill: 'var(--title)', 'font-size': 12.5, 'font-weight': 800 }).textContent = `面积 = (a+b)(a−b) = ${(a+b)*(a-b)}`;
+
+    document.getElementById('lab-out').innerHTML = `平方差割补证明：a² − b² = ${a*a} − ${b*b} = <strong>${a*a - b*b}</strong>，拼成长方形后 (a + b)(a − b) = ${a+b} × ${a-b} = <strong>${(a+b)*(a-b)}</strong>，面积严格相等！`;
+  }
+}
+
+function drawMidpointQuad() {
+  const p = STATE.mqPreset, sh = STATE.mqShift;
+  document.getElementById('l-mqs').textContent = fmtNum(sh);
+  const add = svgHelper('lab-svg');
+
+  // Construct 4 vertices A, B, C, D in left canvas (cx=230, cy=114)
+  let A, B, C, D;
+  if (p === 'any') {
+    A = [105, 58]; B = [95, 168]; C = [355, 184]; D = [330, 42];
+  } else if (p === 'eq') {
+    // Isosceles trapezoid: AC = BD, not perpendicular
+    A = [150, 52]; B = [95, 176]; C = [365, 176]; D = [310, 52];
+  } else if (p === 'perp') {
+    // Kite: AC perp BD, AC != BD (AC horizontal 280, BD vertical 164)
+    A = [90, 114]; B = [210, 196]; C = [370, 114]; D = [210, 32];
+  } else {
+    // Square: AC = BD and AC perp BD (length 180)
+    A = [140, 114]; B = [230, 204]; C = [320, 114]; D = [230, 24];
+  }
+  C = [C[0] + sh, C[1]];
+
+  const mid = (P, Q) => [(P[0]+Q[0])/2, (P[1]+Q[1])/2];
+  const E = mid(A, B), F = mid(B, C), G = mid(C, D), H = mid(D, A);
+
+  const acx = C[0] - A[0], acy = C[1] - A[1];
+  const bdx = D[0] - B[0], bdy = D[1] - B[1];
+  const lenAC = Math.hypot(acx, acy), lenBD = Math.hypot(bdx, bdy);
+  const cosT = Math.abs((acx*bdx + acy*bdy) / (lenAC * lenBD));
+  const angDeg = Math.acos(Math.min(1, cosT)) * 180 / Math.PI;
+
+  const isEq = Math.abs(lenAC - lenBD) < 2.0;
+  const isPerp = Math.abs(angDeg - 90) < 1.5;
+  const shape = (isEq && isPerp) ? '正方形' : isEq ? '菱形' : isPerp ? '矩形' : '一般平行四边形';
+
+  // Outer quad ABCD
+  add('polygon', { points: [A,B,C,D].map(pt=>pt.join(',')).join(' '), fill: 'none', stroke: 'var(--text-faint)', 'stroke-width': 1.8, 'stroke-dasharray': '5 3' });
+  // Diagonals AC & BD
+  add('line', { x1: A[0], y1: A[1], x2: C[0], y2: C[1], stroke: 'var(--m1)', 'stroke-width': 2, opacity: 0.7 });
+  add('line', { x1: B[0], y1: B[1], x2: D[0], y2: D[1], stroke: 'var(--warn)', 'stroke-width': 2, opacity: 0.7 });
+  // Midpoint quad EFGH
+  add('polygon', { points: [E,F,G,H].map(pt=>pt.join(',')).join(' '), fill: 'var(--m2-soft)', stroke: 'var(--m2)', 'stroke-width': 2.6 });
+
+  [['A',A,-12,-6],['B',B,-12,14],['C',C,10,10],['D',D,10,-6]].forEach(([lbl,pt,dx,dy]) => {
+    add('circle', { cx: pt[0], cy: pt[1], r: 4, fill: 'var(--title)' });
+    add('text', { x: pt[0]+dx, y: pt[1]+dy, fill: 'var(--text-sub)', 'font-size': 11.5, 'font-weight': 700 }).textContent = lbl;
+  });
+  [['E',E,-12,4],['F',F,0,16],['G',G,10,4],['H',H,0,-10]].forEach(([lbl,pt,dx,dy]) => {
+    add('circle', { cx: pt[0], cy: pt[1], r: 4.8, fill: 'var(--m2)' });
+    add('text', { x: pt[0]+dx, y: pt[1]+dy, 'text-anchor': 'middle', fill: 'var(--m2)', 'font-size': 11.5, 'font-weight': 800 }).textContent = lbl;
+  });
+
+  // Right status panel
+  add('rect', { x: 432, y: 28, width: 192, height: 170, rx: 10, fill: 'var(--surface-2)', stroke: 'var(--line)' });
+  add('text', { x: 528, y: 54, 'text-anchor': 'middle', fill: 'var(--text-faint)', 'font-size': 11.5, 'font-weight': 700 }).textContent = '中点四边形 EFGH 判定';
+  add('text', { x: 528, y: 84, 'text-anchor': 'middle', fill: 'var(--m2)', 'font-size': 18, 'font-weight': 800 }).textContent = shape;
+  add('text', { x: 448, y: 118, fill: 'var(--m1)', 'font-size': 12, 'font-weight': 700 }).textContent = `对角线 AC = ${(lenAC/20).toFixed(2)}`;
+  add('text', { x: 448, y: 140, fill: 'var(--warn-text)', 'font-size': 12, 'font-weight': 700 }).textContent = `对角线 BD = ${(lenBD/20).toFixed(2)}`;
+  add('text', { x: 448, y: 162, fill: 'var(--title)', 'font-size': 12, 'font-weight': 700 }).textContent = `对角线夹角 = ${angDeg.toFixed(1)}°`;
+  add('text', { x: 448, y: 184, fill: 'var(--text-faint)', 'font-size': 11 }).textContent = `判定：${isEq?'AC=BD':'AC≠BD'}，${isPerp?'AC⊥BD':'不垂直'}`;
+
+  document.getElementById('lab-out').innerHTML = `由三角形中位线定理：EF ∥ HG ∥ AC 且 EF = ½AC，EH ∥ FG ∥ BD 且 EH = ½BD → EFGH 必为平行四边形；当前 AC ${isEq?'=':'≠'} BD、夹角 ${angDeg.toFixed(1)}°，故 EFGH 为 <strong style="color:var(--m2)">${shape}</strong>！`;
+}
+
+function drawFracEq() {
+  const a = STATE.feA, k = STATE.feK;
+  document.getElementById('l-fea').textContent = fmtNum(a);
+  document.getElementById('l-fek').textContent = fmtNum(k);
+  const sol = 2 * a - k;
+  const isExtraneous = (sol === a);
+  const add = svgHelper('lab-svg');
+
+  // Equation header banner
+  const denom = a === 0 ? 'x' : (a > 0 ? `x − ${a}` : `x + ${-a}`);
+  add('rect', { x: 36, y: 14, width: 568, height: 42, rx: 9, fill: isExtraneous ? 'var(--err-soft)' : 'var(--m1-soft)', stroke: isExtraneous ? 'var(--err)' : 'var(--m1)' });
+  add('text', { x: 320, y: 40, 'text-anchor': 'middle', fill: isExtraneous ? 'var(--err)' : 'var(--title)', 'font-size': 14.5, 'font-weight': 800 }).textContent = `分式方程：  x / (${denom}) − 2 = ${fmtNum(k)} / (${denom})    ⇒    整式解 x = 2a − k = ${fmtNum(sol)}`;
+
+  // Number line from -7 to 9
+  const y = 122, xMin = -7, xMax = 9, sc = 34, ox = 320 - ((xMin + xMax) / 2) * sc;
+  add('line', { x1: 36, y1: y, x2: 604, y2: y, stroke: 'var(--title)', 'stroke-width': 2.2 });
+  for (let i = xMin; i <= xMax; i++) {
+    const x = ox + i * sc;
+    add('line', { x1: x, y1: y - 6, x2: x, y2: y + 6, stroke: 'var(--text-sub)', 'stroke-width': i === 0 ? 2.4 : 1.2 });
+    add('text', { x, y: y + 22, 'text-anchor': 'middle', fill: i === 0 ? 'var(--title)' : 'var(--text-faint)', 'font-size': 11, 'font-weight': i === 0 ? 800 : 600 }).textContent = fmtNum(i);
+  }
+
+  const xa = ox + a * sc;
+  const xs = ox + Math.max(xMin, Math.min(xMax, sol)) * sc;
+
+  // Forbidden hole at x = a
+  add('circle', { cx: xa, cy: y, r: 10, fill: 'var(--surface)', stroke: 'var(--err)', 'stroke-width': 3 });
+  add('line', { x1: xa - 6, y1: y - 6, x2: xa + 6, y2: y + 6, stroke: 'var(--err)', 'stroke-width': 2 });
+  add('line', { x1: xa + 6, y1: y - 6, x2: xa - 6, y2: y + 6, stroke: 'var(--err)', 'stroke-width': 2 });
+  add('text', { x: xa, y: y + 44, 'text-anchor': 'middle', fill: 'var(--err)', 'font-size': 11.5, 'font-weight': 800 }).textContent = `禁区洞 x = ${fmtNum(a)}`;
+
+  // Candidate solution dot
+  if (isExtraneous) {
+    add('circle', { cx: xs, cy: y, r: 15, fill: 'none', stroke: 'var(--err)', 'stroke-width': 2.4, 'stroke-dasharray': '4 2' });
+    add('text', { x: xs, y: y - 24, 'text-anchor': 'middle', fill: 'var(--err)', 'font-size': 13, 'font-weight': 800 }).textContent = `⚠ 掉进禁区！x = ${fmtNum(sol)} 是增根`;
+  } else {
+    add('circle', { cx: xs, cy: y, r: 7.5, fill: 'var(--m2)', stroke: 'var(--surface)', 'stroke-width': 2 });
+    add('text', { x: xs, y: y - 16, 'text-anchor': 'middle', fill: 'var(--m2)', 'font-size': 12.5, 'font-weight': 800 }).textContent = `有效解 x = ${fmtNum(sol)} ✓`;
+  }
+
+  document.getElementById('lab-out').innerHTML = isExtraneous
+    ? `去分母得 x − 2(${denom}) = ${fmtNum(k)} ⇒ x = <strong>${fmtNum(sol)}</strong>；代入最简公分母得 (${denom}) = <strong>0</strong> —— <strong style="color:var(--err)">⚠️ 触发增根警报！必须舍去，原分式方程无解！</strong>`
+    : `去分母得 x − 2(${denom}) = ${fmtNum(k)} ⇒ x = <strong>${fmtNum(sol)}</strong>；检验分母 (${denom}) = <strong>${fmtNum(sol - a)} ≠ 0</strong> —— <strong style="color:var(--m2)">✓ 检验通过，x = ${fmtNum(sol)} 是原方程的唯一解！</strong>`;
+}
+
+function drawPower() {
+  const add = svgHelper('lab-svg');
+  if (STATE.pwMode === 'sign') {
+    const a = STATE.pwBase, n = STATE.pwExp;
+    document.getElementById('l-pwb').textContent = a;
+    document.getElementById('l-pwe').textContent = n;
+    const absVal = Math.pow(a, n);
+    const leftPos = (n % 2 === 0);
+    const leftVal = leftPos ? absVal : -absVal;
+    const rightVal = -absVal;
+    const expStr = Array(n).fill(`(−${a})`).join('×');
+    const expStr2 = Array(n).fill(`${a}`).join('×');
+
+    // Left card: (-a)^n
+    add('rect', { x: 24, y: 20, width: 252, height: 162, rx: 12, fill: leftPos ? 'var(--m2-soft)' : 'var(--err-soft)', stroke: leftPos ? 'var(--m2)' : 'var(--err)', 'stroke-width': 2 });
+    add('text', { x: 150, y: 52, 'text-anchor': 'middle', fill: 'var(--title)', 'font-size': 18, 'font-weight': 800 }).textContent = `(−${a})${'¹²³⁴⁵⁶'[n-1]}`;
+    add('text', { x: 150, y: 78, 'text-anchor': 'middle', fill: 'var(--text-sub)', 'font-size': 11.5 }).textContent = `底数是 −${a}（负号在括号内）`;
+    add('text', { x: 150, y: 106, 'text-anchor': 'middle', fill: 'var(--text-sub)', 'font-size': n > 4 ? 10.5 : 12, 'font-weight': 700 }).textContent = `= ${expStr}`;
+    add('text', { x: 150, y: 146, 'text-anchor': 'middle', fill: leftPos ? 'var(--m2)' : 'var(--err)', 'font-size': 22, 'font-weight': 800 }).textContent = leftPos ? `+${absVal}` : `−${absVal}`;
+    add('text', { x: 150, y: 168, 'text-anchor': 'middle', fill: leftPos ? 'var(--m2)' : 'var(--err)', 'font-size': 11, 'font-weight': 700 }).textContent = leftPos ? `负因数有 ${n} 个（偶正）` : `负因数有 ${n} 个（奇负）`;
+
+    // Center relation badge
+    add('circle', { cx: 320, cy: 101, r: 28, fill: leftPos ? 'var(--err)' : 'var(--m2)' });
+    add('text', { x: 320, y: 106, 'text-anchor': 'middle', fill: '#fff', 'font-size': 16, 'font-weight': 800 }).textContent = leftPos ? '≠' : '=';
+
+    // Right card: -a^n
+    add('rect', { x: 364, y: 20, width: 252, height: 162, rx: 12, fill: 'var(--err-soft)', stroke: 'var(--err)', 'stroke-width': 2 });
+    add('text', { x: 490, y: 52, 'text-anchor': 'middle', fill: 'var(--title)', 'font-size': 18, 'font-weight': 800 }).textContent = `−${a}${'¹²³⁴⁵⁶'[n-1]}`;
+    add('text', { x: 490, y: 78, 'text-anchor': 'middle', fill: 'var(--text-sub)', 'font-size': 11.5 }).textContent = `底数是 +${a}（负号在乘方外）`;
+    add('text', { x: 490, y: 106, 'text-anchor': 'middle', fill: 'var(--text-sub)', 'font-size': 12, 'font-weight': 700 }).textContent = `= −(${expStr2})`;
+    add('text', { x: 490, y: 146, 'text-anchor': 'middle', fill: 'var(--err)', 'font-size': 22, 'font-weight': 800 }).textContent = `−${absVal}`;
+    add('text', { x: 490, y: 168, 'text-anchor': 'middle', fill: 'var(--err)', 'font-size': 11, 'font-weight': 700 }).textContent = '先算乘方再添负号，恒为负！';
+
+    document.getElementById('lab-out').innerHTML = leftPos
+      ? `当指数 n = <strong>${n}</strong>（偶数）时：(−${a})${'¹²³⁴⁵⁶'[n-1]} = <strong style="color:var(--m2)">+${absVal}</strong>，而 −${a}${'¹²³⁴⁵⁶'[n-1]} = <strong style="color:var(--err)">−${absVal}</strong>，两者<strong>互为相反数</strong>（七上头号符号陷阱）！`
+      : `当指数 n = <strong>${n}</strong>（奇数）时：(−${a})${'¹²³⁴⁵⁶'[n-1]} 与 −${a}${'¹²³⁴⁵⁶'[n-1]} 的结果均为 <strong>−${absVal}</strong>，恰好相等，但它们的<strong>底数与运算意义不同</strong>！`;
+  } else {
+    const mVal = STATE.pwSciM, n = STATE.pwSciE;
+    document.getElementById('l-pwb').textContent = mVal;
+    document.getElementById('l-pwe').textContent = fmtNum(n);
+    const exactNum = n >= 0 ? (mVal * Math.pow(10, n)).toLocaleString('en-US', { maximumFractionDigits: 6 }) : (mVal * Math.pow(10, n)).toFixed(Math.abs(n) + 2).replace(/0+$/, '');
+    const supMap = { '-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶' };
+    const sup = String(n).split('').map(c => supMap[c] || c).join('');
+
+    add('rect', { x: 44, y: 24, width: 552, height: 64, rx: 10, fill: 'var(--m1-soft)', stroke: 'var(--m1)', 'stroke-width': 1.8 });
+    add('text', { x: 320, y: 64, 'text-anchor': 'middle', fill: 'var(--m1)', 'font-size': 22, 'font-weight': 800 }).textContent = `${mVal} × 10${sup}  =  ${exactNum}`;
+
+    // Direction & shift visualization
+    const dir = n > 0 ? `小数点向右搬家 ${n} 位（大数，乘 10 的正次幂）` : n < 0 ? `小数点向左搬家 ${-n} 位（小数，乘 10 的负次幂）` : 'n = 0，10⁰ = 1，小数点不动';
+    add('rect', { x: 44, y: 110, width: 552, height: 70, rx: 10, fill: 'var(--surface-2)', stroke: 'var(--line)' });
+    add('text', { x: 320, y: 140, 'text-anchor': 'middle', fill: 'var(--m2)', 'font-size': 15, 'font-weight': 800 }).textContent = dir;
+    add('text', { x: 320, y: 166, 'text-anchor': 'middle', fill: 'var(--text-sub)', 'font-size': 12.5, 'font-weight': 700 }).textContent = `规范检验：系数 a = ${mVal}，严格满足 1 ≤ |a| < 10 ✓`;
+
+    document.getElementById('lab-out').innerHTML = `科学记数法 <strong>${mVal} × 10${sup}</strong> = <strong>${exactNum}</strong>：${dir}。记住口诀「整数位只留 1 位非零数字，小数点移几位，10 的指数就是几」！`;
+  }
 }
 
 /* ---- SCROLL SPY (SAFE: container.scrollTo ONLY) ---- */
