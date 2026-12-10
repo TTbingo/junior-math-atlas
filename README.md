@@ -8,7 +8,7 @@
 
 **线上入口**
 - GitHub Pages：<https://ttbingo.github.io/junior-math-atlas/>
-- WorkBuddy 主站：<https://junior-math-atlas.app.workbuddy.host/>（分享码 `LPSYJMHKMD`）
+- WorkBuddy 主站：<https://junior-math-atlas.app.workbuddy.host/?sharecode=LPSYJMHKMD>（链接须带 `sharecode` 参数，否则返回 403）
 - 项目展示页：<https://ttbingo.github.io/junior-math-atlas/showcase/>（源码 [`showcase/index.html`](showcase/index.html)）
 
 ---
