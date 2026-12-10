@@ -3,13 +3,13 @@
 > 不是题库，是知识之间的路。83 篇逐篇对应课本的全量正文，87 张原图，18 套可动手的互动实验台——把初中数学的知识点连成一张能走、能查、能学的图谱。
 
 [![在线使用](https://img.shields.io/badge/在线使用-GitHub%20Pages-2563EB?style=flat-square)](https://ttbingo.github.io/junior-math-atlas/)
-[![项目展示](https://img.shields.io/badge/项目展示-showcase-7C3AED?style=flat-square)](showcase/index.html)
+[![项目展示](https://img.shields.io/badge/项目展示-showcase-7C3AED?style=flat-square)](https://ttbingo.github.io/junior-math-atlas/showcase/)
 [![License](https://img.shields.io/badge/纯静态-零依赖-059669?style=flat-square)](src/)
 
 **线上入口**
 - GitHub Pages：<https://ttbingo.github.io/junior-math-atlas/>
 - WorkBuddy 主站：<https://junior-math-atlas.app.workbuddy.host/>（分享码 `LPSYJMHKMD`）
-- 项目展示页：[`showcase/index.html`](showcase/index.html)
+- 项目展示页：<https://ttbingo.github.io/junior-math-atlas/showcase/>（源码 [`showcase/index.html`](showcase/index.html)）
 
 ---
 
