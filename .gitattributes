@@ -1,0 +1,6 @@
+# 构建可复现性：src/ 下源文件必须保持 LF，禁止 autocrlf 转换。
+# build.py 依赖原始字节拼接，CRLF 会破坏逐字节复现。
+src/** -text
+build.py -text
+build_legacy.py -text
+*.md text eol=lf

@@ -1,0 +1,148 @@
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <button class="brand" id="go-home-btn" aria-label="返回初中数学图谱首页">
+    <span class="brand-mark">初</span>
+    <span>初中数学图谱</span>
+    <span class="brand-badge">83篇·87图·12教具</span>
+  </button>
+  <div class="topbar-spacer"></div>
+  <div class="mode-switch" role="group" aria-label="阅读模式">
+    <button class="mode-btn active" data-mode-set="student">🧑‍🎓 学生自学</button>
+    <button class="mode-btn" data-mode-set="teacher">👩‍🏫 备课·拓展</button>
+  </div>
+  <button class="icon-btn" id="open-search-btn" aria-label="搜索知识点">
+    <span>🔍</span><span class="btn-lbl">搜索</span><kbd>⌘K</kbd>
+  </button>
+  <button class="icon-btn" id="theme-toggle-btn" aria-label="切换深浅主题">🌙</button>
+</header>
+
+<nav class="mobile-toc-bar" id="mobile-toc-bar" hidden aria-label="本页目录">
+  <button class="mtoc-pill active" data-jump="sec-cpa-1">① 核心直觉</button>
+  <button class="mtoc-pill" data-jump="sec-cpa-lab" id="mtoc-lab-btn">🧪 互动实验台</button>
+  <button class="mtoc-pill" data-jump="sec-cpa-2">② 原理与通法</button>
+  <button class="mtoc-pill" data-jump="sec-cpa-3">③ 典型例题</button>
+  <button class="mtoc-pill" data-jump="sec-cpa-4">④ 易错与延伸</button>
+</nav>
+
+<main class="wrap">
+  <section class="view active" id="view-home">
+    <div class="cmd-strip">
+      <div class="cmd-title">
+        <h1>初中数学知识图谱</h1>
+        <p class="cmd-sub">人教版 2024（七上～九下）· 83 篇全量正文 · 87 张原图 · 12 套互动实验台</p>
+      </div>
+      <div class="goal-box">
+        <div class="goal-top">
+          <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--text-sub)">
+            当前学期目标
+            <select id="goal-vol-select" class="goal-select" aria-label="选择当前学期"></select>
+          </label>
+          <span class="goal-msg t-num" id="goal-msg"></span>
+        </div>
+        <div class="goal-bar"><i id="goal-bar-fill" style="width:0%"></i></div>
+      </div>
+      <div class="cmd-right">
+        <span class="stat-pill ok t-num">✓ 已掌握 <b id="stat-mastered">0</b>/83</span>
+        <span class="stat-pill warn t-num">🔖 需复习 <b id="stat-review">0</b></span>
+        <button class="mini-btn" id="import-prog-btn" title="从 JSON 恢复学习进度">📥 导入</button>
+        <button class="mini-btn" id="export-prog-btn" title="导出学习进度为 JSON">💾 导出</button>
+        <input type="file" id="import-file-input" accept="application/json" hidden>
+      </div>
+    </div>
+
+    <div class="tab-bar" role="tablist">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-home-tab="atlas">🗺️ 交互式螺旋图谱（83 节点）</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-home-tab="labs">🧪 互动实验台专区（12 套）</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-home-tab="grade">📚 按人教版 6 册反查</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-home-tab="domain">🧩 3 领域 15 主题总览</button>
+    </div>
+
+    <div class="home-panel" id="panel-atlas">
+      <div class="atlas-shell">
+        <div class="atlas-panel" id="atlas-panel" data-mobile-view="swim">
+          <div class="atlas-toolbar" id="atlas-filters">
+            <button class="pill active" data-df="all">全部 (83)</button>
+            <button class="pill" data-df="m1"><span class="dot" style="background:var(--m1)"></span>数与代数 (39)</button>
+            <button class="pill" data-df="m2"><span class="dot" style="background:var(--m2)"></span>图形与几何 (35)</button>
+            <button class="pill" data-df="m3"><span class="dot" style="background:var(--m3)"></span>统计与概率 (9)</button>
+            <button class="pill" id="filter-review-btn">🔖 仅看需复习</button>
+            <button class="pill" id="filter-goal-btn">🎯 聚焦本学期</button>
+            <button class="pill mobile-atlas-toggle" id="mobile-atlas-toggle">🗺️ 切到螺旋画布</button>
+          </div>
+          <div class="atlas-scroll" id="atlas-scroll">
+            <div class="atlas-tooltip" id="atlas-tooltip" role="tooltip"></div>
+            <svg id="atlas-svg" viewBox="0 0 920 620" role="img" aria-label="初中数学七上到九下螺旋知识图谱"></svg>
+          </div>
+          <div class="swimlane-view" id="swimlane-view"></div>
+          <div class="atlas-legend">
+            <span><i class="lg-dot" style="background:var(--primary)"></i>当前选中</span>
+            <span><i class="lg-dot" style="background:var(--warn)"></i>上游先修排查链</span>
+            <span><i class="lg-dot" style="background:var(--ok)"></i>下游后续延伸</span>
+            <span><i class="lg-dot" style="border:2px solid var(--primary);background:var(--primary-soft)"></i>本学期点亮</span>
+            <span class="muted-xs">悬停看完整标题，支持 Tab / 回车键盘巡航</span>
+          </div>
+        </div>
+        <aside class="inspector" id="node-inspector"></aside>
+      </div>
+    </div>
+
+    <div class="home-panel" id="panel-labs" hidden>
+      <div class="card-grid" id="labs-grid"></div>
+    </div>
+
+    <div class="home-panel" id="panel-grade" hidden>
+      <div class="vol-pills" id="vol-pills"></div>
+      <div class="card-grid" id="vol-grid"></div>
+    </div>
+
+    <div class="home-panel" id="panel-domain" hidden>
+      <div id="domain-list"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-detail">
+    <div class="back-row">
+      <div class="back-left">
+        <button class="btn-secondary" id="back-to-atlas-btn">← 返回图谱</button>
+        <button class="btn-secondary" id="back-prev-point-btn" hidden>↩ 返回上一篇</button>
+        <nav class="crumb-nav" id="detail-breadcrumb" aria-label="探索路径"></nav>
+      </div>
+      <button class="mini-btn" id="print-card-btn" title="打印 A4 精简复习卡">🖨️ 打印复习卡</button>
+    </div>
+    <div class="detail-grid">
+      <div class="detail-main" id="detail-main"></div>
+      <aside class="detail-side" id="detail-side"></aside>
+    </div>
+  </section>
+</main>
+
+<div class="modal-backdrop" id="search-modal" hidden>
+  <div class="modal-sheet" role="dialog" aria-modal="true" aria-label="搜索全部83篇初中数学知识点">
+    <div class="search-bar">
+      <span>🔍</span>
+      <input type="search" id="search-input" placeholder="搜知识点、模型、同义词（如「韦达」「抛物线」「将军饮马」「垂径」「勾股」）..." autocomplete="off">
+      <button class="icon-btn" id="close-search-btn" aria-label="关闭搜索">✕</button>
+    </div>
+    <ul class="search-list" id="search-list"></ul>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="lightbox-modal" hidden>
+  <div class="lightbox-sheet" role="dialog" aria-modal="true" aria-label="放大查看原版图解">
+    <div class="lightbox-head">
+      <strong id="lightbox-cap" style="font-size:14px;color:var(--title)">原版配图</strong>
+      <button class="icon-btn" id="close-lightbox-btn" aria-label="关闭大图">✕</button>
+    </div>
+    <div class="lightbox-body" id="lightbox-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span id="toast-msg"></span>
+  <button class="toast-undo" id="toast-undo" hidden>撤销</button>
+</div>
+
+<script>

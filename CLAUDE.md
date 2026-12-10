@@ -1,5 +1,21 @@
 # CLAUDE.md — 初中数学知识图谱
 
+> **架构已切换（2026-12-10）**：现为单文件 SPA。`src/` 是唯一真相源，`build.py`
+> 从中拼出 `dist/index.html`。下方「硬规则 1—45」描述的是**旧多页面体系**
+>（`content/` + `templates/` + `assets/` + `build_legacy.py`），仅作历史追溯，
+> 新架构下不再适用。新体系要点见本文件末尾「新架构（SPA）规则」。
+
+## 新架构（SPA）规则
+
+1. **只改 `src/`，不手改 `dist/`**；`dist/index.html` 是产物，重跑 `python build.py` 即覆盖。
+2. `src/data/*.json` 必须以**原始 JSON 文本**保存，禁止反序列化后重新 `json.dumps`——
+   原始数据含 `<\/span>` 等非标准转义，重新序列化会改变字节，破坏逐字节复现。
+3. `python build.py --check` 校验 83 篇 / 87 图 / id 唯一 / 切片边界；`python build.py` 构建。
+4. 数据规模：83 篇知识点 / 87 张 SVG / 12 种教具（`lab` 字段），全部内联单文件。
+5. 12 教具渲染器（`drawNumline` 等）与图谱布局（`renderAtlasSVG`）在 `src/app.js`，改交互只动它。
+
+---
+
 纯静态站：`content/*.json` → `build.py`（Python 标准库，零依赖）→ `dist/`。
 体系：三大领域（代数 / 几何 / 统计与概率）→ 主题 → 知识点，脉络依据资料库《初中数学思维导图》；
 《中考冲刺专题突破·数学》(2024) 只作为内容与例题来源，不决定目录结构。对外说明见 `README.md`，本文只写「改代码/写内容时必须知道」的规则。
